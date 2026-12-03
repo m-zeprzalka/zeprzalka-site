@@ -8,6 +8,7 @@
  *
  *   BŁĘDY (zatrzymują CI):
  *   - obraz z frontmattera nie istnieje w public/,
+ *   - film `<YouTubeEmbed>` bez miniatury w public/blog/youtube/,
  *   - kategoria albo tag bez pary PL↔EN w src/i18n/blog-map.ts
  *     (bez niej przełącznik języka i hreflang nie zadziałają),
  *   - para w POST_SLUGS wskazuje nieistniejący plik,
@@ -29,6 +30,7 @@ import matter from "gray-matter"
 
 // Node 24 usuwa typy z plików .ts — reguła slugów jest jedna, wspólna z serwisem.
 import { slugify } from "../src/lib/slug.ts"
+import { youtubeThumbnail } from "../src/lib/media.ts"
 
 const ROOT = path.resolve(import.meta.dirname, "..")
 const DIRS = { pl: "content/posts", en: "content/en/posts" }
@@ -64,7 +66,7 @@ for (const [locale, dir] of Object.entries(DIRS)) {
   for (const file of files) {
     const rel = `${dir}/${file}`
     const slug = file.replace(/\.mdx$/, "")
-    const { data } = matter(fs.readFileSync(path.join(ROOT, dir, file), "utf8"))
+    const { data, content } = matter(fs.readFileSync(path.join(ROOT, dir, file), "utf8"))
 
     if (!/^[a-z0-9-]+$/.test(slug)) err(rel, `slug „${slug}" — dozwolone tylko a-z, 0-9 i myślnik`)
 
@@ -88,6 +90,12 @@ for (const [locale, dir] of Object.entries(DIRS)) {
     const image = String(data.image ?? "")
     if (image.startsWith("/") && !fs.existsSync(path.join(ROOT, "public", image))) {
       err(rel, `obraz ${image} nie istnieje w public/`)
+    }
+    // Miniatura filmu jest u nas (fasada nie pyta Google przed kliknięciem) — bez pliku kadr byłby pusty.
+    for (const [, id] of content.matchAll(/<YouTubeEmbed\b[^>]*\bid="([^"]+)"/g)) {
+      if (!fs.existsSync(path.join(ROOT, "public", youtubeThumbnail(id)))) {
+        err(rel, `film ${id} bez miniatury public${youtubeThumbnail(id)} (WebP 1280×720)`)
+      }
     }
     if (image.endsWith(".svg")) {
       warn(rel, "okładka w SVG — next/image jej nie optymalizuje, użyj WebP")

@@ -12,14 +12,19 @@ Zakres od właściciela: szkic `content/posts/kiroween-boop-16.md` przerobić na
 zgodny z pozostałymi, dodać miniaturkę i grafiki, przełożyć na angielski i wypchnąć.
 
 - **Wpis:** `kiroween-boop-16` w obu językach (ten sam slug, para w `POST_SLUGS`), kategorie
-  Projekty/Projects + AI, tagi z istniejących par. Tytuł skrócony do 60 znaków (pełny ze szkicu
-  jest w opisie), poprawione literówki i interpunkcja, treść autora bez zmian. Formatowanie:
+  Projekty/Projects + AI, tagi z istniejących par. Tytuł według właściciela: „BOOP-16: konsola do gier…,
+  zbudowana z Kiro” (ponad 60 znaków — świadomie), poprawione literówki i interpunkcja, treść autora bez zmian. Formatowanie:
   grafiki w `<figure>` z podpisami, film przez `YouTubeEmbed`, zasada jednego sygnału jako cytat,
   drzewko `.kiro/` (sprawdzone w repozytorium projektu).
 - **Grafiki:** 7 plików z `public/blog/kiroween/` przekonwertowane do WebP (q85, razem 0,9 MB
   zamiast 2,6 MB). Oryginały i szkic `.md` leżą w `docs/prywatne/kiroween-wpis/`.
 - **Kontrola:** `pnpm check` (treść bez nowych ostrzeżeń, build, `check:build` — 155 stron),
   zrzuty wpisu PL (1440 px) i EN (390 px) na `pnpm start` — wszystkie obrazy wczytane.
+- **Film YouTube (prośba właściciela):** fasada wygląda jak osadzony odtwarzacz — pełna
+  miniatura i czerwony przycisk zamiast szarej nakładki z napisem. Miniatury trzech filmów
+  w `public/blog/youtube/` (do kliknięcia nic nie idzie do Google, CSP bez zmian),
+  `pnpm check:content` zgłasza film bez miniatury. Decyzja w `docs/ZASADY.md` §8. Zgodnie
+  z prośbą właściciela bez testów przed pushem — sprawdzi ręcznie.
 
 ## Iteracja 14 — 10 listopada 2026: archiwum i przepięcie na nową wersję
 

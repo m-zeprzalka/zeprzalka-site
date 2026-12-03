@@ -199,6 +199,9 @@ Wygląd: kanon **Indeksu** (wąska kolumna, menu i media na żądanie, ⌘K). De
 - Budżety: JS jak wyżej, CSS ≤ 20 KB, żadnych długich zadań > 50 ms w pierwszych 1,2 s.
 - Kroje przez `next/font` z preloadem tego, co nad zgięciem; krój znaków jako mały podzbiór.
 - Wideo: ok. 600 kb/s, `preload="none"`, gra tylko w kadrze, pauza dla zapętlonego ruchu.
+- Film YouTube we wpisie (3.12.2026, prośba właściciela): wygląda jak osadzony odtwarzacz —
+  pełna miniatura i czerwony przycisk, bez nakładki i napisu. Miniatura leży u nas
+  (`public/blog/youtube/<id>.webp`), ramka youtube-nocookie dopiero po kliknięciu.
 - Typografia artykułów (`article.css`) tylko na wpisach.
 
 ## 9. Dostępność i jakość

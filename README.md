@@ -184,7 +184,8 @@ w segmencie (`pageOgImage(locale, "klucz")` z `src/lib/og.tsx`, teksty w `meta.t
 **Nowy wpis:** `content/posts/<slug>.mdx` → wersja EN `content/en/posts/<slug-en>.mdx`
 (własny slug) → para w `POST_SLUGS` (`src/i18n/blog-map.ts`), kategorie i tagi z par
 `CATEGORY_LABELS`/`TAG_LABELS` → `pnpm check:content`. Wpis bez tłumaczenia działa,
-tylko nie dostaje `alternate`.
+tylko nie dostaje `alternate`. Film `<YouTubeEmbed id="…">` potrzebuje miniatury
+`public/blog/youtube/<id>.webp` (1280×720, z `i.ytimg.com/vi/<id>/maxresdefault.jpg`).
 
 ## Blog — frontmatter
 

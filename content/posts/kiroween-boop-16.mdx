@@ -1,0 +1,138 @@
+---
+title: "BOOP-16 — konsola do gier dla dzieci z niepełnosprawnościami"
+description: "Jak Kiro pomogło mi zbudować BOOP-16: retro konsolę w przeglądarce, w której w każdą grę gra się jednym sygnałem — stuknięciem, głosem albo ruchem twarzy."
+date: "2026-12-03"
+categories: ["Projekty", "AI"]
+tags: ["Prompt Engineering", "TypeScript"]
+image: "/blog/kiroween/boop-16.webp"
+imageCaption: "BOOP-16 — jeden sygnał, każda gra. Projekt na hackathon Kiroween 2026."
+featured: true
+---
+
+*Ten wpis powstał w ramach hackathonu Kiroween 2026.*
+
+---
+
+Dzieci z niepełnosprawnościami są często pomijane przy tworzeniu gier. Większość gier wymaga dwóch w pełni sprawnych rąk. Wiele dzieci będących w terapii może wykonać tylko jeden mały ruch, wydać dźwięk albo zasygnalizować coś za pomocą twarzy. W Polsce znalazłem bardzo mało gier stworzonych specjalnie dla nich.
+
+Na Kiroween 2026 zbudowałem **BOOP-16**: retro konsolę do gier w przeglądarce, w której w każdą grę gra się **jednym sygnałem**. Stuknięciem w ekran, naciśnięciem jednego klawisza, głosem albo ruchem twarzy. Terapeuta wybiera sygnał dopasowany indywidualnie do konkretnego dziecka.
+
+<figure>
+  <Image src="/blog/kiroween/one-signal.webp" alt="Ekran „How do you want to play?” z trzema kartami do wyboru: Tap (stuknij w ekran albo naciśnij klawisz), Voice (wydaj dźwięk) i Face (otwórz usta)" width={1800} height={1200} />
+  <figcaption>Jeden sygnał steruje każdą grą — terapeuta wybiera ten, który pasuje do dziecka.</figcaption>
+</figure>
+
+- **Zagraj:** [boop-16.vercel.app](https://boop-16.vercel.app/)
+- **Kod:** [github.com/m-zeprzalka/boop-16](https://github.com/m-zeprzalka/boop-16)
+- **Film (3 min):** poniżej albo na [YouTube](https://youtu.be/yuscpShbJCQ)
+
+<YouTubeEmbed id="yuscpShbJCQ" title="BOOP-16 — prezentacja projektu (3 min)" />
+
+W tym wpisie chcę pokazać, co Kiro zmieniło w mojej pracy z AI.
+
+## Wstępne założenia projektu w kilka godzin
+
+Widzisz przytulny pokój z telewizorem, 16-bitową konsolą i półką z kartridżami. Wybierasz grę, kartridż wsuwa się do konsoli, telewizor się włącza, a konsola pyta: „Jak chcesz grać?” Stuknięcie, głos albo ruch twarzy.
+
+<figure>
+  <Image src="/blog/kiroween/day-polish.webp" alt="Pokój BOOP-16 za dnia, po polsku: telewizor z menu „Wybierz grę” i sześcioma grami, okno z widokiem na dom, półka z kartridżami i przełączniki pory dnia oraz języka na ścianie" width={1800} height={1200} />
+  <figcaption>Pokój za dnia, po polsku. Przełączniki na ścianie zmieniają porę dnia i język.</figcaption>
+</figure>
+
+Dostępnych jest obecnie sześć gier (w najbliższym czasie będą kolejne), każda ćwiczy jedną umiejętność: długie przytrzymanie, wyczucie czasu, ciąg przyczynowo-skutkowy, wybieranie opcji, liczenie. Nie da się przegrać, nic gwałtownie nie miga, a każda ukończona gra daje nam nagrodę w postaci naklejki ze zwierzątkiem wklejanej do wirtualnego albumu. W grach pojawiają się litery, cyfry albo zwierzęta, więc dziecko może je też wypowiadać w ćwiczeniach mowy, co dodatkowo wzmacnia aspekt edukacyjny.
+
+<figure>
+  <Image src="/blog/kiroween/six-games.webp" alt="Sześć gier BOOP-16: Candle Keeper, Pumpkin Catch, Ghost Hop, Ghost Glide, Magic Pot i Music Box — nocne scenki z duszkiem, licznikiem postępu i podpowiedzią na dole ekranu" width={1800} height={1200} />
+  <figcaption>Sześć kartridży, sześć umiejętności. Nie da się przegrać i nic nie miga.</figcaption>
+</figure>
+
+Terapeuta ustawia konkretne parametry gry dla każdego dziecka (czekanie, zanim sygnał zadziała, przerwę po sygnale, długość przytrzymania, liczbę powtórzeń), a potem wysyła rodzicowi **jeden link** albo pokazuje kod QR. Nie ma kont: ustawienia są w linku. Dzięki temu terapia z ośrodka rehabilitacji może być kontynuowana dalej w domu, jako zabawa.
+
+<figure>
+  <Image src="/blog/kiroween/scan-and-play.webp" alt="Karta BOOP-16 z hasłem „One boop. Every game.”, adresem boop-16.vercel.app, linkiem do repozytorium i kodem QR „Scan & play”" width={1800} height={1200} />
+  <figcaption>Link albo kod QR — i gra działa w domu, z ustawieniami od terapeuty.</figcaption>
+</figure>
+
+> **BOOP-16 nie jest wyrobem medycznym.** Wspiera ćwiczenia zadane przez terapeutę.
+
+## Dlaczego Kiro CLI
+
+Używałem tylko Kiro CLI. Jako programista lubię pracować w terminalu: mam pełną kontrolę i mogę ręcznie poprawiać drobiazgi pomiędzy kolejnymi krokami Kiro. Wszystko, co analizuje Kiro, jest w jednym folderze w repo: `.kiro/`.
+
+```
+.kiro/
+├── specs/       # 15 specyfikacji: requirements.md → design.md → tasks.md
+├── steering/    # zasady projektu, m.in. one-signal-rules.md
+├── hooks/       # quality.json, workflow.json
+├── agents/      # access-reviewer, submission-auditor
+├── skills/      # new-cartridge
+└── settings/    # mcp.json (Playwright)
+```
+
+## Specy: plan przed kodem
+
+Największą zmianą był dla mnie porządek, który wniosło Kiro. Przy zwykłym promptowaniu często się powtarzam, a model AI gubi wątek albo odchodzi od tego, co ustaliliśmy na początku.
+
+Z Kiro każda część aplikacji zaczynała się od planu: **wymagań**, **projektu** i ponumerowanej **listy zadań**. Dla gry Ghost Hop Kiro napisało `requirements.md`, potem `design.md`, potem `tasks.md`, a następnie wykonywało zadania jedno po drugim. Plany były bardzo precyzyjne. Zawsze widziałem, co jest zrobione i ile pracy jeszcze zostało, a pomysł dzięki temu dużo szybciej stał się działającą aplikacją.
+
+## Steering: zasady, których AI nie zapomina
+
+Zasady projektu są w plikach **steering**: produkt, technologia, struktura repo i przede wszystkim **zasada jednego sygnału**:
+
+> Każdy ekran, każda gra i każde ustawienie musi działać za pomocą sterowania jednym sygnałem włącz/wyłącz.
+
+Steering jest dołączany do każdego specu i każdego zadania, więc AI trzymało się tej zasady przez cały projekt.
+
+To właśnie powstrzymało model AI przed halucynacjami i dodawaniem od siebie niepotrzebnych urozmaiceń. Właśnie w takich prostych i minimalistycznych projektach często zdarzało mi się, że LLM potrafił być nadgorliwy i na siłę udoskonalać pewne rzeczy sprzecznie z założeniami projektu. Dzięki Kiro problem ten został całkowicie zredukowany.
+
+## Hooki i testy property: zasady, które są precyzyjnie sprawdzane w każdej iteracji
+
+Zasady w pliku tekstowym są dobre. Zasady, które są skrupulatnie testowane, są lepsze.
+
+- **Hooki** uruchamiają testy, gdy zapisuję plik silnika, blokują zadanie, gdy build jest czerwony, i uruchamiają testy po każdym zadaniu.
+- Kiro zamieniło właściwości poprawności z projektów w **testy property** (fast-check).
+- **Testy rzeczy niezmiennych** znajdują każdą grę na dysku i dowodzą, że da się ją ukończyć jednym sygnałem, przy dowolnych ustawieniach czasów.
+
+Dziś w aplikacji jest ponad **1600 testów**. Gdy dodaję nową grę, testy same ją sprawdzają.
+
+## Własni agenci, skill i MCP
+
+- Dwóch **agentów** tylko do odczytu sprawdza grę pod kątem zasad jednego sygnału i kontroluje repo przed zgłoszeniem.
+- **Skill** `new-cartridge` zamienia pomysł na grę w spec i nowy folder gry.
+- Serwer **MCP** Playwright otwiera gry w rozmiarze telefonu i komputera do przeglądu projektu.
+
+## Szablon: jedna konsola, wiele kartridży
+
+Zgłosiłem projekt w kategorii **Skeleton Crew**, bo konsola jest szablonem. Silnik sygnału, panel ustawień i wspólna grafika są w `skeleton/`.
+
+<figure>
+  <Image src="/blog/kiroween/console-tv.webp" alt="Telewizor BOOP-16 z duszkiem i napisem „A retro console for children with disabilities”, a pod nim panel konsoli z przyciskami End, pełny ekran i ustawienia" width={1500} height={1000} />
+  <figcaption>Konsola to szablon: telewizor i panel z przyciskami są wspólne dla każdej gry.</figcaption>
+</figure>
+
+Każda gra to kartridż we własnym folderze w `apps/`, a nowy folder sam pojawia się na półce. Klawisz, głos i twarz stają się tym samym sygnałem włącz/wyłącz, więc każda gra działa z każdym sposobem grania w grę i zarządzania jej parametrami.
+
+<figure>
+  <Image src="/blog/kiroween/console-room.webp" alt="Pokój BOOP-16 nocą, po angielsku: menu „Choose a game” z sześcioma grami na telewizorze, półka z sześcioma kartridżami i hasło „One boop. Every game.”" width={1800} height={1200} />
+  <figcaption>Ta sama konsola nocą, po angielsku. Każdy folder w `apps/` to kartridż na półce.</figcaption>
+</figure>
+
+## Kluczowy wkład Kiro
+
+Moje kredyty Kiro skończyły się 28.11.2026. Od tego dnia kontynuowałem pracę bezpośrednio z Claude Opus 5.5 w trybie xhigh, zgodnie ze specami, steeringiem i hookami, które przygotowało Kiro. To one utrzymały projekt na tej samej ścieżce. Szczegóły są w README w [repozytorium projektu](https://github.com/m-zeprzalka/boop-16).
+
+## Co powiedzieli terapeuci
+
+Terapeuci i dzieci wypróbowali już BOOP-16 w ośrodku rehabilitacji. Terapeuci byli z niej bardzo zadowoleni, jako ze sposobu na wsparcie terapii i dalszą pracę z dziećmi w domu. Najbardziej docenili to, że każdą grę można dopasować do możliwości danego dziecka. Chcą dalej ją rozwijać i przypomnieli mi, że **jedynym ograniczeniem dla nowych gier jest nasza wyobraźnia**.
+
+Oczywiście w tak krótkim czasie nie da się idealnie skonfigurować wszystkich gier. W szczególności sterowanie głosem i zakres jego częstotliwości wymagają radykalnego dopracowania. Jednak z tak dobrze dopracowanymi fundamentami aplikacji dojście do perfekcyjnych ustawień oraz skalowanie aplikacji w kontekście nowych, lepszych gier będzie jedynie kwestią czasu.
+
+## Co dalej
+
+W dziewięć dni zbudowałem z Kiro konsolę i sześć gier. W dalszym etapie rozwoju potrzebuję dłuższych testów z dziećmi i terapeutami oraz całej serii gier dla różnych potrzeb. **BOOP-16 zostanie darmowe niezależnie od sytuacji.** To coś więcej niż zestaw gier. To idea wspierania i wspomagania dzieci z niepełnosprawnościami. Mam nadzieję, że na projekt uda się pozyskać dodatkowe środki i stworzyć uniwersalny produkt edukacyjny, który pomoże wielu dzieciom w poprawie ich stanu funkcjonalnego.
+
+Z pewnością sięgnę po Kiro przy większych projektach, szczególnie tam, gdzie praca jest podzielona na zadania dla agentów AI.
+
+Każde dziecko powinno móc grać w gry i cieszyć się dzieciństwem, niezależnie od predyspozycji psychomotorycznych. Sam wspominam piękne chwile swojego dzieciństwa, kiedy po zajęciach w szkole mogłem usiąść przed ekranem telewizora i zagrać w Mario. Teraz chcę, aby wszystkie dzieci, a w szczególności te, które do tej pory miały problem z obsługą pada, mogły cieszyć się wspaniałymi przygodami, których doświadczą na ekranie komputera lub tabletu. Jeżeli dodatkowo towarzyszy temu aspekt edukacyjny, to cel mojej misji został w pełni zrealizowany!
+
+**Trzymajcie kciuki za dalszy rozwój projektu!** Możemy pomóc tysiącom dzieci z niepełnosprawnościami w wyrównaniu ich szans rozwojowych oraz stworzyć środowisko, w którym, tak jak ich rówieśnicy, będą mogły cieszyć się grami wideo.

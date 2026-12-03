@@ -6,6 +6,21 @@ w `docs/prywatne/` (poza repozytorium). Iteracja bez wpisu tutaj nie jest skońc
 
 ---
 
+## Iteracja 16 — 3 grudnia 2026: wpis o BOOP-16 (Kiroween)
+
+Zakres od właściciela: szkic `content/posts/kiroween-boop-16.md` przerobić na wpis MDX
+zgodny z pozostałymi, dodać miniaturkę i grafiki, przełożyć na angielski i wypchnąć.
+
+- **Wpis:** `kiroween-boop-16` w obu językach (ten sam slug, para w `POST_SLUGS`), kategorie
+  Projekty/Projects + AI, tagi z istniejących par. Tytuł skrócony do 60 znaków (pełny ze szkicu
+  jest w opisie), poprawione literówki i interpunkcja, treść autora bez zmian. Formatowanie:
+  grafiki w `<figure>` z podpisami, film przez `YouTubeEmbed`, zasada jednego sygnału jako cytat,
+  drzewko `.kiro/` (sprawdzone w repozytorium projektu).
+- **Grafiki:** 7 plików z `public/blog/kiroween/` przekonwertowane do WebP (q85, razem 0,9 MB
+  zamiast 2,6 MB). Oryginały i szkic `.md` leżą w `docs/prywatne/kiroween-wpis/`.
+- **Kontrola:** `pnpm check` (treść bez nowych ostrzeżeń, build, `check:build` — 155 stron),
+  zrzuty wpisu PL (1440 px) i EN (390 px) na `pnpm start` — wszystkie obrazy wczytane.
+
 ## Iteracja 14 — 10 listopada 2026: archiwum i przepięcie na nową wersję
 
 Zakres od właściciela: zarchiwizować w 100% obecną stronę (ze zrzutami podstron i grafikami),

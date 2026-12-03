@@ -29,6 +29,7 @@ export const POST_SLUGS: readonly Localized<string>[] = [
   { pl: "dashboard", en: "drone-dashboard-nextjs-ai" },
   { pl: "grafiki", en: "modern-image-formats-nextjs" },
   { pl: "html", en: "html-basics" },
+  { pl: "kiroween-boop-16", en: "kiroween-boop-16" },
   { pl: "markerkit-bazy-danych", en: "makerkit-databases" },
   { pl: "markerkit-edycja", en: "makerkit-customisation" },
   { pl: "markerkit-server-component", en: "makerkit-server-components" },

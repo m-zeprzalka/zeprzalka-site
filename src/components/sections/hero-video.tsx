@@ -1,13 +1,12 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useRef, useState } from "react"
 import Image from "next/image"
 import { PauseIcon, PlayIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { createGlyphReveal } from "@/lib/glyph-reveal"
 import { COLUMN_SIZES } from "@/lib/media"
+import { useGlyphReveal } from "@/lib/use-glyph-reveal"
 import { playInView } from "@/lib/video"
-import { useReducedMotion } from "@/lib/hooks"
 import { cn } from "@/lib/utils"
 
 /**
@@ -19,14 +18,9 @@ import { cn } from "@/lib/utils"
 const POSTER = { src: "/hero-poster-16x9.webp", width: 1072, height: 603 } as const
 
 /**
- * `cover` — plakat pod zasłoną (do startu frontu; canvas wjeżdża i składa znaki nad nią),
- * `front` — front odsłania wideo spod druku, `done` — kadr odsłonięty.
- */
-type Phase = "cover" | "front" | "done"
-
-/**
  * Duże wideo startu — ostatnie w „harmonijce”: czarny druk wjeżdża z dołu, składa
- * się ze znaków sygnetu, stoi chwilę i odsłania się frontem w wideo (`glyph-reveal.ts`).
+ * się ze znaków sygnetu, stoi chwilę i odsłania się frontem w wideo (`useGlyphReveal`,
+ * ten sam przebieg co okładka wpisu).
  *
  * Ruch niesie sam canvas, a plakat stoi nieruchomo pod zasłoną w kolorze tła
  * (`data-hero-cover`) od pierwszego malowania: przeglądarka liczy LCP od tej chwili
@@ -41,71 +35,25 @@ export function HeroVideo({ labels }: { labels: { play: string; pause: string } 
   const video = useRef<HTMLVideoElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const still = useRef<HTMLImageElement>(null)
-  const [phase, setPhase] = useState<Phase>("cover")
   const [playing, setPlaying] = useState(false)
   /** Wideo pokazało klatkę — plakat pod nim chowamy (patrz `scale-[1.002]` niżej). */
   const [framed, setFramed] = useState(false)
   /** Pauza z przycisku — powrót w kadr nie wznawia wtedy klipu. */
   const pausedByUser = useRef(false)
-  const reducedMotion = useReducedMotion()
-  const shown: Phase = reducedMotion ? "done" : phase
-
-  useEffect(() => {
-    const surface = canvas.current
-    const player = video.current
-    const poster = still.current
-    if (!surface || !player || !poster || reducedMotion) return
-
-    let reveal: Awaited<ReturnType<typeof createGlyphReveal>> = null
-    let cancelled = false
-    let stopWatching = () => {}
-    // Składanie rusza przy ok. 30% wjazdu druku — znaki pojawiają się, gdy czarny kadr
-    // jest już widoczny, a nie w pustym miejscu przed nim.
-    const entered = new Promise<void>((resolve) => {
-      const [enter] = surface.getAnimations()
-      const timing = enter?.effect?.getComputedTiming()
-      if (!enter || !timing) return resolve()
-      const at = Number(timing.delay ?? 0) + Number(timing.duration ?? 0) * 0.3
-      setTimeout(resolve, Math.max(0, at - Number(enter.currentTime ?? 0)))
-    })
-    // Rozmiar kadru z `ResizeObserver` — bez wymuszonego układu tuż po hydratacji.
-    const size = new Promise<DOMRectReadOnly>((resolve) => {
-      const observer = new ResizeObserver(([entry]) => {
-        observer.disconnect()
-        if (entry) resolve(entry.contentRect)
-      })
-      observer.observe(surface)
-    })
-
-    Promise.all([poster.decode(), size])
-      .then(async ([, rect]) => {
-        if (cancelled) return
-        reveal = await createGlyphReveal(surface, poster, rect.width, rect.height)
-        if (cancelled) return
-        if (!reveal) return setPhase("done")
-        await entered
-        if (cancelled || !reveal) return
-        reveal.play({
-          // Wideo rusza pod drukiem razem z frontem — odsłania się już w ruchu.
-          // Druk jest już w całości kryjący — zasłona schodzi, a front odsłania wideo spod znaków.
-          onFront: () => {
-            setPhase("front")
-            player.play().catch(() => {})
-            stopWatching = playInView(player, () => pausedByUser.current)
-          },
-          onDone: () => setPhase("done"),
-        })
-      })
-      .catch(() => setPhase("done"))
-
-    return () => {
-      cancelled = true
-      reveal?.stop()
-      stopWatching()
-      // Włączone „ogranicz ruch” w trakcie wizyty: od razu plakat, bez pętli.
-      player.pause()
-    }
-  }, [reducedMotion])
+  // Wideo rusza pod drukiem razem z frontem — odsłania się już w ruchu.
+  const shown = useGlyphReveal(canvas, still, {
+    onFront: () => {
+      const player = video.current
+      if (!player) return
+      player.play().catch(() => {})
+      const stopWatching = playInView(player, () => pausedByUser.current)
+      // Odmontowanie albo włączone „ogranicz ruch” w trakcie wizyty: od razu plakat, bez pętli.
+      return () => {
+        stopWatching()
+        player.pause()
+      }
+    },
+  })
 
   const toggle = () => {
     const player = video.current

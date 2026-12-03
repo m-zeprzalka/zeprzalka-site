@@ -1,6 +1,6 @@
-import Image from "next/image"
 import { ChevronDownIcon } from "lucide-react"
 import "@/components/blog/article.css"
+import { PostCover } from "@/components/blog/post-cover"
 import { renderArticle } from "@/components/blog/render-article"
 import { TableOfContents } from "@/components/layout/table-of-contents"
 import { CtaPanel } from "@/components/page/cta-panel"
@@ -15,7 +15,7 @@ import { PAGE_SECTION } from "@/lib/anchors"
 import { breadcrumb, cardsOf, postDate, termLinks } from "@/lib/content/pages"
 import { postPeeks } from "@/lib/content/peeks"
 import { getSource } from "@/lib/content/source"
-import { COLUMN_SIZES, COVER } from "@/lib/media"
+import { COVER } from "@/lib/media"
 import { pageHref } from "@/lib/routes"
 import type { Locale } from "@/i18n/config"
 import { postPageSchema } from "@/lib/page-schema"
@@ -69,21 +69,10 @@ export async function PostPage({ post, locale }: { post: Post; locale: Locale })
         </PageHeader>
 
         {/* alt pusty: okładka ilustruje tytuł, który stoi tuż nad nią. */}
-        {/* Ostatnia w „harmonijce”: zasłona odsłania okładkę, a kadr osiada (`uncover`) —
-            obraz maluje się od razu, więc LCP wpisu liczy się od pierwszej klatki. */}
+        {/* Ostatnia w „harmonijce”, jak wideo startu: druk ze znaków wjeżdża z dołu i odsłania
+            okładkę frontem — obraz maluje się od razu, więc LCP wpisu liczy się od pierwszej klatki. */}
         <Cover className="column mt-10">
-          <div className="uncover overflow-hidden rounded-2xl [--uncover-delay:var(--enter-media)]">
-            <Image
-              src={frontmatter.image}
-              alt=""
-              width={COVER.width}
-              height={COVER.height}
-              sizes={COLUMN_SIZES}
-              preload
-              fetchPriority="high"
-              className="aspect-video w-full bg-muted object-cover motion-safe:animate-settle motion-safe:[animation-delay:var(--enter-media)]"
-            />
-          </div>
+          <PostCover src={frontmatter.image} width={COVER.width} height={COVER.height} />
           {frontmatter.imageCaption && (
             <figcaption className="mt-2.5 text-sm text-muted-foreground motion-safe:animate-enter motion-safe:[animation-delay:calc(var(--enter-media)+300ms)]">
               {frontmatter.imageCaption}

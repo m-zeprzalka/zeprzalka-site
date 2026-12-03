@@ -64,10 +64,40 @@ function noise(x: number, y: number) {
 }
 
 /**
- * Jasność komórek obrazu (0–1), próbkowana do siatki `cols × rows`. Zakres
- * jest rozciągany do pełnej skali i przyciemniany krzywą (`contrast`).
+ * Wycinek obrazu widoczny w kadrze o proporcjach `aspect` przy `object-cover` (środek), w pikselach
+ * obrazu. `null` — obraz ma proporcje kadru (plakat startu, 16:9) i druk bierze go w całości.
+ * Okładki wpisów bywają węższe (3:2), a druk musi pokryć się z tym, co odsłoni front.
  */
-async function sample(image: HTMLImageElement, cols: number, rows: number): Promise<Float32Array> {
+function coverCrop(image: HTMLImageElement, aspect: number) {
+  const { naturalWidth: width, naturalHeight: height } = image
+  const ratio = width / height
+  if (!width || !height || Math.abs(ratio / aspect - 1) < 0.01) return null
+  return ratio > aspect
+    ? {
+        sx: Math.round((width - height * aspect) / 2),
+        sy: 0,
+        sw: Math.round(height * aspect),
+        sh: height,
+      }
+    : {
+        sx: 0,
+        sy: Math.round((height - width / aspect) / 2),
+        sw: width,
+        sh: Math.round(width / aspect),
+      }
+}
+
+/**
+ * Jasność komórek obrazu (0–1), próbkowana do siatki `cols × rows` z wycinka widocznego
+ * w kadrze o proporcjach `aspect`. Zakres jest rozciągany do pełnej skali i przyciemniany
+ * krzywą (`contrast`).
+ */
+async function sample(
+  image: HTMLImageElement,
+  cols: number,
+  rows: number,
+  aspect: number
+): Promise<Float32Array> {
   const light = new Float32Array(cols * rows)
   const probe = document.createElement("canvas")
   probe.width = cols
@@ -76,14 +106,20 @@ async function sample(image: HTMLImageElement, cols: number, rows: number): Prom
   if (!context) return light
   // Dekodowanie i skalowanie do siatki poza głównym wątkiem (gdy przeglądarka to umie);
   // `getImageData` czyta potem kilka tysięcy pikseli zamiast całego plakatu.
+  const crop = coverCrop(image, aspect)
   if ("createImageBitmap" in window) {
-    const bitmap = await createImageBitmap(image, {
+    const options: ImageBitmapOptions = {
       resizeWidth: cols,
       resizeHeight: rows,
       resizeQuality: "medium",
-    })
+    }
+    const bitmap = crop
+      ? await createImageBitmap(image, crop.sx, crop.sy, crop.sw, crop.sh, options)
+      : await createImageBitmap(image, options)
     context.drawImage(bitmap, 0, 0)
     bitmap.close()
+  } else if (crop) {
+    context.drawImage(image, crop.sx, crop.sy, crop.sw, crop.sh, 0, 0, cols, rows)
   } else {
     context.drawImage(image, 0, 0, cols, rows)
   }
@@ -190,7 +226,7 @@ export async function createGlyphReveal(
   const cols = Math.ceil(width / size)
   const rows = Math.ceil(height / size)
   const count = cols * rows
-  const light = await sample(image, cols, rows)
+  const light = await sample(image, cols, rows, width / height)
 
   canvas.width = Math.round(width * dpr)
   canvas.height = Math.round(height * dpr)

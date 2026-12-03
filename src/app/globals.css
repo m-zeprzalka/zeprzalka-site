@@ -155,7 +155,6 @@
   --animate-enter-down: enter-down 700ms var(--ease-out) backwards;
   --animate-enter-side: enter-side 700ms var(--ease-out) backwards;
   --animate-enter-media: enter-media 1100ms var(--ease-out) backwards;
-  --animate-settle: settle 1400ms var(--ease-out) backwards;
   --animate-peek-in: peek-in 240ms var(--ease-out) backwards;
   --animate-peek-out: peek-out 200ms var(--ease-out) forwards;
   --animate-draw: draw 450ms var(--ease-in-out) 150ms backwards;
@@ -281,31 +280,6 @@
     & > * {
       animation: var(--animate-enter);
       animation-delay: calc(var(--enter-delay, 0ms) + var(--i, 0) * var(--enter-step, 24ms));
-    }
-  }
-}
-
-/*
- * Odsłonięcie kadru (okładka wpisu): obraz maluje się od pierwszej klatki — LCP liczy
- * się od niej, bo zasłanianie się nie liczy — a zasłona w kolorze tła zjeżdża w dół
- * o porze `--uncover-delay`. Kadr „pojawia się” w harmonijce bez `opacity` na obrazie
- * (z nią LCP czekał do końca animacji, ok. 2,5 s). W spoczynku zasłony nie ma.
- */
-@utility uncover {
-  position: relative;
-
-  &::after {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    background: var(--background);
-    clip-path: inset(100% 0 0 0);
-    pointer-events: none;
-  }
-
-  @media screen and (prefers-reduced-motion: no-preference) {
-    &::after {
-      animation: uncover 900ms var(--ease-out) var(--uncover-delay, 0ms) backwards;
     }
   }
 }
@@ -441,19 +415,6 @@
   }
   to {
     clip-path: inset(0 0 0 round var(--radius-2xl));
-  }
-}
-
-@keyframes uncover {
-  from {
-    clip-path: inset(0);
-  }
-}
-
-/* Kadr pod zasłoną osiada do swojej skali (`uncover`) — ruch bez `opacity`. */
-@keyframes settle {
-  from {
-    scale: 1.06;
   }
 }
 

@@ -121,14 +121,15 @@ Wygląd: kanon **Indeksu** (wąska kolumna, menu i media na żądanie, ⌘K). De
 - **Kadr LCP nigdy nie dostaje `opacity` w animacji:** przeglądarka liczy LCP dopiero po końcu
   takiej animacji (zmierzone 9.11: 2,3–2,5 s zamiast 0,2–0,4 s). Obraz maluje się od pierwszej
   klatki pod zasłoną w kolorze tła (zasłanianie się do LCP nie liczy), a ruch niesie warstwa nad
-  nim: na starcie canvas z drukiem (`enter-media`), we wpisie zasłona (`uncover`) i osiadanie
-  kadru (`settle`). Plakat startu ma dokładnie 16:9 jak kadr, a wideo stoi w transformacji
+  nim: canvas z drukiem (`enter-media`) — na starcie nad plakatem wideo, we wpisie nad okładką.
+  Plakat startu ma dokładnie 16:9 jak kadr, a wideo stoi w transformacji
   (`scale-[1.002]`, nadmiar przycina ramka) — Chrome nie bierze go wtedy za kandydata LCP, więc
   pierwsza klatka klipu nie wypiera plakatu (bez tego LCP ok. 3 s, zmierzone 10.11).
 - **Wejście „harmonijka” (9.11):** najpierw czerń, potem z góry nagłówek, z boku menu w torze,
   status (okruszki), słowa tytułu i szarego rozwinięcia jedno po drugim, działania, a na końcu
-  kadr: druk wideo startu wjeżdża z dołu i rośnie do szerokości kolumny, okładkę wpisu odsłania
-  zasłona. Samo CSS,
+  kadr: druk ze znaków wjeżdża z dołu i rośnie do szerokości kolumny — na starcie nad wideo,
+  we wpisie nad okładką (3.12.2026, prośba właściciela: zamiast zasłony `uncover` ten sam przebieg
+  co wideo startu, `PostCover`; druk kadruje okładkę jak `object-cover`). Samo CSS,
   pory w jednym miejscu (`--enter-*` w `globals.css`), ten sam rytm na starcie i na podstronach.
 - **Wjazd przy przewijaniu:** nagłówki sekcji i bloki treści pod zgięciem wjeżdżają z dołu
   (`reveal` — oś `view()`, krycie i przesunięcie, zakres w długości: 10 rem przewinięcia). Nie na

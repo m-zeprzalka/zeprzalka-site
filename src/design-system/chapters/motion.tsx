@@ -37,8 +37,8 @@ const USE: Record<string, string> = {
   "--animate-enter-down": "nagłówek (z góry, rozmycie 6 px)",
   "--animate-enter-side":
     "od zewnętrznej krawędzi toru: menu w lewym z lewej, spis wpisu w prawym z prawej ([--enter-side-from:1rem])",
-  "--animate-enter-media": "kadr startu: wjazd z dołu i przycięcie do kolumny",
-  "--animate-settle": "okładka wpisu osiada do swojej skali pod zasłoną (uncover)",
+  "--animate-enter-media":
+    "druk ze znaków na wideo startu i okładce wpisu: wjazd z dołu, przycięcie do kolumny",
   "--animate-peek-in": "nowa treść karty podglądu (z rozmycia)",
   "--animate-peek-out": "poprzednia treść karty gaśnie pod nową",
   "--animate-draw": "obwódka „Nowy” — dwa pociągnięcia",

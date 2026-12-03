@@ -159,7 +159,7 @@ Kolejność czytania, w której każdy plik tłumaczy następny (ok. 2 h na cał
 
 1. **`docs/ZASADY.md`** — reguły, kryteria i świadome odstępstwa (§10): to, co wygląda na błąd, a jest decyzją.
 2. **`src/app/globals.css`** — tokeny shadcn, siatka (`column`, `rail`, `stage-track`), stopnie
-   pisma, pory „harmonijki” i całe CSS ruchu (`enter-stagger`, `reveal`, `scroll-fill`, `uncover`).
+   pisma, pory „harmonijki” i całe CSS ruchu (`enter-stagger`, `reveal`, `scroll-fill`, `enter-media`).
 3. **`src/components/layout/main-shell.tsx`** — szkielet dokumentu: motyw, nagłówek, menu w torze,
    `<main>`, stopka.
 4. **`src/lib/content/source.ts` → `home.ts` / `pages.ts`** — jedyny przepływ danych: `src/i18n` +
@@ -168,7 +168,8 @@ Kolejność czytania, w której każdy plik tłumaczy następny (ok. 2 h na cał
 6. **`src/components/peek/*`** — najbardziej złożona interakcja: kontekst (dwa konteksty — akcje
    stałe, stan zmienny), karta w torze (`peek-stage.tsx`), popover (`peek-popover.tsx`), frazy.
 7. **`src/components/sections/hero-video.tsx` + `src/lib/glyph-reveal.ts`** — LCP pod zasłoną
-   i druk ze znaków na canvasie (stan komórek, atlas, front).
+   i druk ze znaków na canvasie (stan komórek, atlas, front); ten sam przebieg nad okładką wpisu
+   (`src/components/blog/post-cover.tsx`).
 8. **`src/components/layout/search-*.tsx`** — ⌘K ładowane leniwie; dopasowanie po słowach.
 9. **`src/components/views/post-page.tsx` + `src/components/blog/*`** — wpis: `renderArticle`, spis
    rozdziałów, `article.css`, `code.css`.

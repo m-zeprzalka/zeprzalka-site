@@ -6,6 +6,28 @@ w `docs/prywatne/` (poza repozytorium). Iteracja bez wpisu tutaj nie jest skońc
 
 ---
 
+## Iteracja 17 — 3 grudnia 2026: okładka wpisu jak wideo startu, Next 16.5
+
+Zakres od właściciela: zasłona (`uncover` + `settle`) nad okładką wpisu się nie podoba —
+okładka ma wchodzić dokładnie tak jak wideo w hero; bez powielania kodu; Next do najnowszej wersji.
+
+- **Wspólny przebieg:** `src/lib/use-glyph-reveal.ts` (`useGlyphReveal`) — wjazd, składanie ze
+  znaków, druk i front w jednym miejscu. Używają go `HeroVideo` (`onFront` puszcza wideo i sprząta
+  pętlę), nowy `src/components/blog/post-cover.tsx` i przykład katalogu (`whenVisible` — start
+  w połowie widoczności). Wcześniej każdy z trzech miał własną kopię logiki.
+- **Okładka:** pod zasłoną w kolorze tła (LCP od pierwszej klatki), canvas wjeżdża z dołu
+  (`enter-media`, pora `--enter-media`), składa się ze znaków sygnetu, front odsłania okładkę.
+  Bez JS i przy „ogranicz ruch” — od razu okładka.
+- **Silnik:** `glyph-reveal.ts` próbkuje wycinek obrazu widoczny w kadrze (`object-cover`) —
+  okładki bywają 3:2, a druk musi pokryć się z odsłoniętym obrazem. Obraz o proporcjach kadru
+  (plakat startu) idzie jak dotąd, w całości.
+- **Porządki:** usunięte `uncover`, `settle` i `--animate-settle` z `globals.css`; opisy
+  w katalogu (`motion.tsx`), `docs/ZASADY.md` §6 (decyzja z datą) i `docs/STRONA.md`.
+- **Next.js 16.4.4 → 16.5.0** (z `eslint-config-next`): build zgłaszał znaną podatność 16.4.4;
+  zmiany 16.5 są dodatkami (nowe tryby prefetch, opcje Turbopacka), bez migracji.
+- **Kontrola:** `pnpm check` (build na 16.5.0, `check:build` — 155 stron). Testy w przeglądarce
+  i `pnpm visual` pominięte na prośbę właściciela — sprawdza ręcznie.
+
 ## Iteracja 16 — 3 grudnia 2026: wpis o BOOP-16 (Kiroween)
 
 Zakres od właściciela: szkic `content/posts/kiroween-boop-16.md` przerobić na wpis MDX

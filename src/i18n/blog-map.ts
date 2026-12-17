@@ -42,7 +42,7 @@ export const POST_SLUGS: readonly Localized<string>[] = [
   { pl: "promptowanie", en: "building-websites-with-ai" },
   { pl: "saas-boilerplates", en: "saas-boilerplates" },
   { pl: "social-manager-fable-5", en: "fable-5-social-manager" },
-  { pl: "szybsze-projektowanie-ui", en: "ux-ui-design-in-the-age-of-ai" },
+  { pl: "szybkie-projektowanie-stron-internetowych", en: "fast-website-design" },
   { pl: "tailwind-netlify", en: "cv-to-website-in-60-minutes" },
   { pl: "tailwind", en: "tailwind-css-with-ai" },
   { pl: "trendy-socialmedia", en: "social-media-design-trends" },

@@ -26,8 +26,12 @@ i merytoryki (punkty 1–10 z przeglądu), wersja EN i push.
   nowa sekcja „UX przed UI” (FigJam, Maze, Lyssna, Dovetail, test z pięcioma osobami wg NN/g),
   bo tytuł obiecuje UX; kod „Next.js i shadcn/ui” w procesie; „numeracja sekcji” zamiast paginacji.
   Tagi „UX” i „UI” usunięte — nie ma ich w `TAG_LABELS` (nowy tag dopiero przy 3 wpisach).
-- **EN:** `content/en/posts/ux-ui-design-in-the-age-of-ai.mdx`, para w `POST_SLUGS`; linki
+- **EN:** `content/en/posts/fast-website-design.mdx`, para w `POST_SLUGS`; linki
   wewnętrzne na odpowiedniki EN, podpisy i `alt` obrazów po angielsku.
+- **Slugi pod SEO (17.12, decyzja właściciela):** `szybsze-projektowanie-ui` →
+  `szybkie-projektowanie-stron-internetowych`, `ux-ui-design-in-the-age-of-ai` →
+  `fast-website-design`. Pierwsze adresy były już na produkcji — stałe przekierowania
+  w `next.config.ts` (`redirects`).
 - **Ostrzeżenia `check:content` (nie blokują):** tytuł PL 77 zn., opis PL 163 zn. — decyzja
   właściciela.
 

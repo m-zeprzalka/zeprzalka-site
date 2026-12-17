@@ -131,6 +131,18 @@ const nextConfig: NextConfig = {
       // prowadzą na te same strony bez prefiksu.
       { source: "/main-page", destination: "/", permanent: true },
       { source: "/main-page/:path*", destination: "/:path*", permanent: true },
+      // Wpis o projektowaniu UX/UI zmienił slugi pod SEO (17.12.2026) — pierwsze adresy
+      // były już na produkcji, więc udostępnione linki prowadzą na nowe.
+      {
+        source: "/blog/szybsze-projektowanie-ui",
+        destination: "/blog/szybkie-projektowanie-stron-internetowych",
+        permanent: true,
+      },
+      {
+        source: "/en/blog/ux-ui-design-in-the-age-of-ai",
+        destination: "/en/blog/fast-website-design",
+        permanent: true,
+      },
       {
         source: "/blog",
         has: [{ type: "query", key: "page", value: page }],

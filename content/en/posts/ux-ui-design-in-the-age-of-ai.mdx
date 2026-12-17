@@ -1,0 +1,335 @@
+---
+title: "UX/UI design in the age of AI: tools that speed up your work"
+description: "UI kits, design systems, plugins, site builders and AI generators in one design process. The methods and tools that really speed up UI design in 2026."
+date: "2026-12-16"
+categories: ["Design", "AI"]
+tags: ["Figma", "Shadcn UI", "Prompt Engineering", "Landing Page"]
+image: "/blog/projektowanie-ui.webp"
+imageCaption: "From a component kit to a finished website in a few hours."
+featured: false
+---
+
+While preparing my user interface design classes for students at WSB Merito University, I decided to sum up what I teach in one compact guide. People who already know auto layout, components and variants usually ask the same question: what next? I gathered dozens of tools and methods, from free kits to paid generators that build a working website from a single text file.
+
+The main problem is that the number of tools used to design and build websites today is overwhelming. Someone who is only just getting into building user interfaces can easily feel lost. New tools appear all the time, and some disappear before we have properly learned them. While I was writing this, Variant dropped off the list, for example: it shuts down on 1 January 2027. So instead of yet another ranking, I arrange today's techniques into a process and, at each stage, name the tools I think are worth knowing.
+
+If you only read one paragraph, make it this one: system first, generator second. AI connected to well-organised tokens and rules gives you material you can keep working with. Without them you get yet another page with a purple gradient and three identical glassmorphism cards. In other words, exactly what you see every day in Facebook ads for yet another AI-slop agency.
+
+---
+
+## UX before UI: the user's path first, the screen second
+
+The fastest project is the one you don't have to redo. Before you open a kit, work out who will use the website and what they need to get done there. A short brief, a list of user tasks and a simple diagram of the path are enough to start: where the user comes from, what decision they make and where they end up. AI helps here even more than with the visuals: it organises interview notes, suggests interview questions and lists the edge cases that are easy to forget.
+
+- **[FigJam](https://www.figma.com/figjam/)**: user flows and diagrams in the same place as your Figma design.
+- **[Maze](https://maze.co)**: unmoderated tests of Figma prototypes.
+- **[Lyssna](https://www.lyssna.com)**: first-click tests, five-second tests and a comparison of two design variants.
+- **[Dovetail](https://dovetail.com)**: transcripts of interviews and recordings, with AI pulling out the recurring themes.
+
+You don't need a research lab for this. According to [Nielsen Norman Group](https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/), testing with five people is enough to find most usability problems. Several small tests during the work are better than one big test at the end.
+
+---
+
+## A UI kit instead of starting from a blank file
+
+Drawing buttons from scratch is a good exercise, but a poor start to a project with a real deadline. In practice it is faster to take a ready-made kit, check that it is well built and turn it into your own system. All of the kits below have free versions in Figma Community, so you can try them out and pick the one that suits your project best:
+
+- **[Obra shadcn/ui](https://www.figma.com/community/file/1514746685758799870)** is my first choice for websites and web apps. The free version gives you 30 shadcn/ui components built on variables and auto layout. The tokens have the same names as in the CSS, so the design is easy to move into code. The CC BY 4.0 licence requires attribution.
+- **[Relume Figma Kit](https://www.figma.com/community/file/1078092050664989246/relume-figma-kit-v3-7)** has more than 1,000 sections for marketing websites. Take proven layouts from it and build the style on your own tokens. Relume also has its own website builder, which we will get to later in the article.
+- **[Simple Design System](https://www.figma.com/community/file/1380235722331273046/simple-design-system)** is Figma's official kit with a [React counterpart](https://github.com/figma/sds). It is the best one to study if you want to see how to organise variables and components.
+- **[Untitled UI Free](https://www.figma.com/community/file/1020079203222518115/untitled-ui-free-figma-ui-kit-and-design-system-v2-0)** works well for admin panels and dashboards. Even if you don't use it, look at how its variants and states are named. It is a good basis for building your own design system and for understanding naming conventions.
+- **[Material 3 Design Kit](https://www.figma.com/community/file/1035203688168086460/material-3-design-kit)** and **[iOS and iPadOS 27](https://www.figma.com/community/file/1651309003795292092/ios-and-ipados-27)** are the official kits from Google and Apple. They are ideal for prototyping and designing mobile apps.
+
+<figure>
+  <Image src="/blog/projektowanie-ui/obra-shadcn-kit.webp" alt="The “shadcn ui kit community edition” page by Obra Studio in Figma Community: an “Open in Figma” button and a cover describing 30 shadcn/ui components and shadcn-aligned design tokens" width={1800} height={1000} />
+  <figcaption>Obra shadcn/ui in Figma Community: 30 components and tokens with the same names as in the code.</figcaption>
+</figure>
+
+### How to judge a kit in a few minutes
+
+A nice cover in Community tells you very little. Before you build a project on something, answer five questions:
+
+1. Do the variables describe roles (background, text, action), or are they just a colour palette?
+2. Does the button have hover, focus and disabled states?
+3. Does a card lay itself out properly when you stretch it? In other words, is it responsive?
+4. Does the kit have a counterpart in code?
+5. Does the licence allow you to use it in a client project?
+
+If you answer “no” to most of them, don't waste time adapting it. Look for something else. Sometimes the most efficient option is to invest in the Pro version. It usually costs a few hundred dollars and pays for itself with the first bigger project.
+
+---
+
+## A design system: the visual language of a brand
+
+At university and in small teams, a design system sounds like something reserved for corporations. These days that is no longer true. Two simple layers of variables are enough to start. The first holds raw values, the second holds roles in the interface. In Figma these are aliases, in code a plain `var()`:
+
+```css
+:root {
+  /* values */
+  --brand-600: #2b3ff2;
+  --ink-900: #101214;
+
+  /* roles */
+  --primary: var(--brand-600);
+  --ring: var(--brand-600);
+  --foreground: var(--ink-900);
+}
+```
+
+Change the value of `--brand-600` and the colour of buttons, links and focus rings changes across the whole project. The mechanism is the same in Figma and in code, so designers and developers can finally speak the same language and use the same names.
+
+### From a kit to your own system, step by step
+
+1. Duplicate the kit and add your own collection with the values of a specific brand.
+2. Point the kit's tokens (`primary`, `ring`, `background`) to those values with aliases.
+3. Add dark mode as a second column of variables.
+4. Change the typeface and the heading scale. Check that the font covers every character your language needs.
+5. Build one section component of your own with a content slot, so you don't have to detach instances.
+6. Publish the file as a library and export the variables to JSON in the [Design Tokens format](https://www.designtokens.org/tr/2025.10/format/). The same file will later be read by developers, or rather, these days, by AI coding tools.
+
+### How to keep your design from looking like a template
+
+A ready-made kit gives itself away through its defaults. In most projects it is enough to change a few things: the typeface and type scale, the corner radius, the accent colour, the spacing between sections, and to add one motif the kit doesn't have. It can be the way photos are cropped, numbered sections or a grid of lines. The real character of a brand lies in a few decisions like these, not in a huge number of components and patterns the brand only uses now and then.
+
+### Who to learn from
+
+Public design systems are the best free documentation you can read. You can learn something from each of them. Some show beautiful design but leave a lot to be desired in usability. Others look dated, but their structure, naming and documentation are a masterclass in organisation that speeds up developers' work. What to look at:
+
+- **[Material 3](https://m3.material.io)**: colour roles and motion as part of the system.
+- **[Apple HIG](https://developer.apple.com/design/human-interface-guidelines)**: text hierarchy and spacing.
+- **[IBM Carbon](https://carbondesignsystem.com)**: component anatomy and content guidelines.
+- **[Atlassian](https://atlassian.design)**: token naming, e.g. `color.text.subtle`.
+- **[GitHub Primer](https://primer.style)**: the split into base and functional tokens.
+- **[GOV.UK](https://design-system.service.gov.uk)**: forms, error messages and plain language.
+- **[The Component Gallery](https://component.gallery)**: the same component across many systems, side by side.
+
+I have been building my own system, [prfct.dev](https://www.prfct.dev/), for a while, and I recommend it to everyone as an exercise. You very quickly see where you break your own rules and where you can improve on existing solutions.
+
+---
+
+## Plugins and AI tools right inside Figma
+
+The rule is simple: a plugin should take repetitive work off your hands that Figma itself doesn't do yet. From the long list of plugins, check these first:
+
+- **[Iconify](https://www.figma.com/community/plugin/735098390272716381/iconify)**: icons from many open sets, including Lucide, the same set shadcn/ui uses.
+- **[Content Reel](https://www.figma.com/community/plugin/731627216655469013/content-reel)**: fills cards and lists with realistic data.
+- **[Stark](https://www.figma.com/community/plugin/732603254453395948/stark-contrast-accessibility-ai-checker)**: contrast and accessibility without leaving the file.
+- **[Design Lint](https://www.figma.com/community/plugin/801195587640428208/design-lint)**: catches colours, spacing and styles from outside the system. The most underrated plugin on this list.
+- **[html.to.design](https://www.figma.com/community/plugin/1159123024924461424/html-to-design-by-divriots-import-websites-to-figma-designs-web-html-css)**: turns a website into Figma layers. Great for analysing grids and proportions, not for copying other people's designs.
+- **[Material Theme Builder](https://www.figma.com/community/plugin/1034969338659738588/material-theme-builder)**: turns one colour into a full set of roles.
+- **[Tokens Studio](https://www.figma.com/community/plugin/843461159747178978/tokens-studio-for-figma)**: tokens synced with Git, for when plain variables are no longer enough.
+- **[Figma to Code](https://www.figma.com/community/plugin/842128343887142055/figma-to-code-html-tailwind-flutter-swiftui)**: a quick HTML and Tailwind preview of the selected element.
+- **[Obra Autodocs](https://autodocs.obra.studio/)**: a documentation sheet of a component's variants.
+
+The rapid growth of AI in UX/UI design is starting to replace plugins to a large extent. The agent in Figma creates variants directly in your library, Figma Make turns a design into a working prototype, and [Figma Motion and code layers](https://help.figma.com/hc/en-us/articles/4406787442711-What-Figma-features-are-in-beta) (both in open beta) add animation and source code right into your design. The quality of the result depends directly on how tidy your library is. If the file is a mess and you don't follow any naming conventions, the agent will simply produce more mess. Remember: always tidy up the file first, and only then make bigger changes.
+
+---
+
+## Drag and drop: a design that instantly becomes a coded website
+
+Not every website needs a developer. For a portfolio, a landing page or a small business website, a page builder cuts the road from design to publication down to a single afternoon. The three main options on the market today differ slightly in what they are meant for:
+
+| Tool                                      | Choose it when                                                      | Watch out for                                                     |
+| ----------------------------------------- | ------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| [Framer](https://www.framer.com)          | you are making a portfolio, a landing page or an agency site with animations | the free plan means a Framer subdomain and is meant for non-commercial projects |
+| [Webflow](https://webflow.com)            | the website is bigger, has a CMS and there is a developer on the team | a higher learning curve; without understanding CSS it will be hard |
+| [Figma Make](https://www.figma.com/make/) | you want to quickly publish what you already have in Figma          | prompts use AI credits, and Figma Sites shuts down on 1 February 2027 |
+
+The most interesting thing is that exactly the same mechanics hide under different names. Once you understand them, you will find your way around the next builder much faster:
+
+| Figma                 | Framer     | Webflow    | CSS                  |
+| --------------------- | ---------- | ---------- | -------------------- |
+| Auto layout           | Stack      | Flexbox    | `display: flex`      |
+| Grid in auto layout   | Grid       | Grid       | `display: grid`      |
+| Hug                   | Fit        | Auto       | `width: fit-content` |
+| Variable              | Style      | Variable   | custom property      |
+| Separate 390 px frame | Breakpoint | Breakpoint | `@media`             |
+
+When moving a design from Figma to Framer, stick to one order: paste the section, turn frames into Stacks, set widths to Fill, only then add the 810 and 390 px breakpoints, and add one effect at the very end. Adding animation to a layout that falls apart on a phone is the fastest way to waste precious time and to start the project over at an advanced stage.
+
+### Smaller tools worth watching
+
+- **[Webstudio](https://webstudio.is)**: an open-source builder. You can export the website and host it yourself, which solves the problem of being locked into one platform.
+- **[Paper](https://paper.design)**: a canvas built on HTML and CSS, with an MCP server for agents. Here the design is code from the very start.
+- **[Onlook](https://www.onlook.com)**: a free, open visual editor in which you change real React components in your own repository.
+- **[Relume](https://www.relume.ai)**: builds a new marketing website from notes, a document or an old website and exports it to Figma, Webflow or React.
+- **[WordPress Playground](https://playground.wordpress.net)**: a full WordPress in the browser, with no hosting or installation. Many clients still use WordPress, so it is worth knowing your way around it.
+
+---
+
+## AI generators: visual design and code are two different jobs
+
+This is where things get quite chaotic, because all the tools promise the same thing. A simple distinction helps. Some are for finding a visual direction, others for building something that works in the browser straight away. In the age of AI the line between them is blurring, because some design generators, Banani for example, also export code. Even so, each tool still has its strong side.
+
+### Design generators
+
+- **[Google Stitch](https://stitch.google.com)**: generates interfaces for websites and mobile apps. Good for the very beginning, when you want to compare a few ideas quickly. Especially useful for setting up a basic design system.
+- **[Claude Design](https://claude.com/product/design)**: designs and clickable prototypes in a conversation with Claude. [I tested it in April](/en/blog/claude-design), and since October it has also been available on the free plan.
+- **[UX Pilot](https://uxpilot.ai)**: from wireframes to finished screens, with a two-way connection to Figma.
+- **[Banani](https://www.banani.co)**: editable screens and prototypes from a description or a reference, with export to Figma and code.
+- **[Magic Patterns](https://www.magicpatterns.com)**: interactive prototypes on your own connected design system.
+- **[MagicPath](https://www.magicpath.ai)**: a shared canvas for designers and AI agents.
+
+Whatever the tool, always ask for two clearly different directions, e.g. one based on big typography, the other on a grid and dense information. With a single result it is very easy to “fall in love” with the first proposal and rule out other, potentially better options.
+
+<figure>
+  <Image src="/blog/projektowanie-ui/google-stitch.webp" alt="The Google Stitch home page with the headline “Design at the speed of AI” and a “Describe your design” field for describing the project" width={1800} height={1100} />
+  <figcaption>Google Stitch: you describe a screen in plain text and the generator proposes an interface for a website or a mobile app.</figcaption>
+</figure>
+
+### Website and app generators
+
+- **[v0](https://v0.app)**: if you design with the shadcn/ui kit, start here, because it works with the same components. The free plan gives you 7 messages a day.
+- **[Lovable](https://lovable.dev)**: the shortest route from a description to an app with a database and sign-in.
+- **[Google AI Studio](https://aistudio.google.com)**: Build mode for apps based on Gemini models, free with a Google account.
+- **[Bolt](https://bolt.new)**: you can see the files and the terminal, so you learn what a project is made of along the way.
+
+### DESIGN.md: your brand in one file
+
+In April Google opened up the [DESIGN.md](https://github.com/google-labs-code/design.md) format. The tokens sit at the top of the file, with rules written in plain text below them. You can attach it to any of the tools above and you don't have to describe the brand from scratch every time:
+
+```md
+---
+name: My brand
+colors:
+  primary: "#2B3FF2"
+  ink: "#101214"
+  paper: "#FFFFFF"
+rounded:
+  sm: 2px
+---
+
+## Colors
+Primary only on buttons, links and focus.
+
+## Typography
+Headings aligned left, three lines at most.
+
+## Do's and Don'ts
+- Don't: gradients, emoji, three identical cards with an icon.
+- Don't: made-up numbers and customer testimonials.
+```
+
+A good rule can be checked at a glance. “A modern, clean look” changes nothing, because the model assumes that is exactly what it should make anyway. “A screen with two columns. Headings aligned left, at most three lines in the title” does.
+
+### Four instructions instead of forty at once
+
+Even though today's models are becoming very capable, think outside the box and split work between agents, precise, pragmatic prompts are still good practice. Free limits run out quickly, and a series of short “make it prettier” commands burns through them without setting precise conditions for the task. On top of that, every such instruction changes something nobody asked for. Splitting the work into four stages works much better:
+
+1. **Plan.** Structure, sections, components, no code yet.
+2. **Build.** One sample section, values only from DESIGN.md.
+3. **Fixes.** All at once, in the form “what it is → what it should be”.
+4. **Fixes after testing.** Hover, focus, error, empty state, dimensions and the layout for a specific width, e.g. 390 px.
+
+The first prompt might look like this:
+
+```text
+Plan the [NAME] section of the [COMPANY] website.
+Stick to DESIGN.md and the copy below.
+Show the HTML structure and the components used.
+Don't write any code yet. List what is missing from the brief.
+Save the missing guidelines as [FILE-NAME.md].
+Don't make anything up: mark missing numbers and facts as [placeholder].
+```
+
+---
+
+## Full automation: from brief to launch
+
+For people who are comfortable in an IDE and can handle a terminal, the most interesting part starts where these pieces join into one chain of tasks leading to a finished interface. Every step produces a file that the next prompt works from, so there is no more copying between windows:
+
+1. You turn the initial brief into a site structure and copy together with a model.
+2. You write down the brand guidelines in DESIGN.md and export them to tokens.
+3. You design the sections in Figma on your own library.
+4. An agent, e.g. Claude Code or Cursor, reads them through the [Figma MCP server](https://developers.figma.com/docs/figma-mcp-server/) and writes code using components from the [shadcn registry](https://ui.shadcn.com/docs/registry). It also works the other way: the agent can write a screen back to the canvas.
+5. Design skills check the result, and you decide what to do about it.
+6. The website goes live on Vercel.
+
+Two skill sets worth starting with are [Impeccable](https://github.com/pbakaus/impeccable), with commands for critiquing and auditing an interface, and [Agent Skills from Vercel](https://github.com/vercel-labs/agent-skills). You can set the whole thing up with a few commands:
+
+```bash
+# Figma MCP and Figma skills in Claude Code
+claude plugin install figma@claude-plugins-official
+
+# skills for designing and reviewing interfaces
+npx impeccable install
+npx skills add vercel-labs/agent-skills
+
+# check DESIGN.md and export it to Tailwind
+npx @google/design.md lint DESIGN.md
+npx @google/design.md export --format css-tailwind DESIGN.md > theme.css
+```
+
+---
+
+## Tools outside Figma
+
+Some of the work can be sped up before you even open the design file. These bookmarks are worth keeping at hand.
+
+**Inspiration:**
+
+- [Mobbin](https://mobbin.com) shows real screens and whole user flows from apps.
+- [Refero](https://refero.design) is tens of thousands of screenshots with a search engine.
+- [Land-book](https://land-book.com) and [Recent](https://recent.design) collect websites with an interesting visual direction.
+
+Take the principle from a reference, not the look. “The work takes up 80% of the first screen and the text is only one line” is something you can apply to your own project and write into DESIGN.md. “I like this style” is usually too vague.
+
+**Colour and typography:**
+
+- [oklch.com](https://oklch.com) lets you build a colour scale with even lightness.
+- [tweakcn](https://tweakcn.com) is a shadcn/ui theme editor with a live preview and ready-made CSS.
+- [shadcn Create](https://ui.shadcn.com/create) sets up your own flavour of the library at the start of a project.
+- [Utopia](https://utopia.fyi) calculates a fluid type scale between phone and desktop.
+- [Google Fonts](https://fonts.google.com) with the language filter on saves you from nasty surprises with accented letters such as the Polish “ą” and “ę”.
+
+<figure>
+  <Image src="/blog/projektowanie-ui/tweakcn.webp" alt="The tweakcn editor: theme colours in OKLCH on the left (primary, secondary, accent and other roles), a preview of shadcn/ui components on the right — cards with charts, a payment form and a sign-up form" width={1800} height={1100} />
+  <figcaption>tweakcn: colour choice on the left, shadcn/ui components on the right. You see a token change on every card straight away.</figcaption>
+</figure>
+
+**Components and motion:**
+
+- [React Bits](https://reactbits.dev) is a set of open, animated components to copy.
+- [21st.dev](https://21st.dev) has more than 12,000 React and Tailwind components you can paste to an agent.
+- [Unicorn Studio](https://www.unicorn.studio) creates WebGL effects without writing shaders.
+- [Rive](https://rive.app) comes in handy for interactive animations with states.
+
+There is one important rule for motion: one effect per section, and always for a good reason. If you can't say what the user will understand thanks to it or how they will react, maybe the effect isn't needed?
+
+---
+
+## Quality control, or how not to create AI slop
+
+A generator often produces an averaged design from many projects available on the internet. That is fine for a prototype, but a real brand needs something that sets it apart from the competition. An average result usually gives itself away through the same things:
+
+- everything centred, a hero and three identical cards,
+- a gradient that comes from nowhere,
+- a slogan like “Unlock your brand's potential” that fits any company,
+- made-up numbers, testimonials and client logos,
+- headings of similar size, so nothing stands out as important,
+- only the ideal view, with no error, empty state or focus.
+
+Some of this can be caught automatically. `npx impeccable detect` with the website's address looks for typical patterns, and [WAVE](https://wave.webaim.org), [axe DevTools](https://www.deque.com/axe/devtools/) and Lighthouse check the accessibility of the published version. The minimum is a 4.5:1 text contrast, a visible focus and full keyboard support. The simplest test needs no tool at all: put the mouse aside and go through the whole website with the Tab key.
+
+No automated tool will decide whether a design fits the brand's image and looks good. That is still our job.
+
+---
+
+## The whole process in six steps
+
+1. A [brief](/en/blog/project-brief-before-you-code), user flows and real copy before the first frame is drawn.
+2. A UI kit turned into your own tokens.
+3. DESIGN.md with rules that can be checked.
+4. Two directions from a generator and a reasoned choice.
+5. Build: Framer when the client is going to edit the website themselves, or code (e.g. Next.js and shadcn/ui) when the project is going to grow significantly.
+6. Design review, user testing, accessibility and checks on different devices and browsers.
+
+---
+
+## Summary
+
+In six months some of these tools will look different, and some will probably be gone. That is why I would look at the order rather than the list itself: system, rules, variants, decision, review. With that setup, each of these tools can be swapped for a newer and better one, while the way you work stays the same.
+
+If you want to test this on your own project, take one section of your website and make it three times: in Figma on a UI kit, in Framer and in an AI generator. Time it and compare the results. After an exercise like this you can see where to start your next project and what gives the best results in your case. Prompting AI models directly is often not the best or the fastest method.
+
+Using something that is missing here? [Get in touch](/en/contact) and I will gladly add it to the list.

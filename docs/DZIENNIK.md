@@ -6,6 +6,31 @@ w `docs/prywatne/` (poza repozytorium). Iteracja bez wpisu tutaj nie jest skońc
 
 ---
 
+## Iteracja 18 — 16–17 grudnia 2026: wpis o projektowaniu UX/UI w czasach AI (PL + EN)
+
+Zakres od właściciela: sprawdzić wpis `szybsze-projektowanie-ui`, dodać okładkę i 2–3 obrazy
+w treści (zrzuty stron opisywanych narzędzi); po jego poprawkach — korekta literówek, interpunkcji
+i merytoryki (punkty 1–10 z przeglądu), wersja EN i push.
+
+- **Okładka:** `public/blog/projektowanie-ui.webp` (1600×900, 16:9 jak kadr `PostCover`):
+  trzy okna przeglądarki — galeria kitów w Figma Community, shadcn Create i Framer
+  („od zestawu komponentów do gotowej strony”), złożone w HTML i wyrenderowane w Playwright.
+- **W treści:** `public/blog/projektowanie-ui/` — kit Obra shadcn/ui (sekcja o kitach),
+  Google Stitch (generatory designu), tweakcn (kolor i typografia); `<figure>` z `alt` i podpisem.
+- **Sprawdzenie:** 64 linki zewnętrzne odpowiadają (403/429 to ochrona przed botami); wpis
+  na `pnpm dev` z czterema obrazami, bez błędów w konsoli; `prettier --check` czysty.
+- **Korekta PL:** literówki i interpunkcja z przeglądu (styl bez zmian). Merytoryka: Figma Sites
+  (koniec 1.02.2027) zastąpione w tabeli przez Figma Make; Framer „z animacjami”; przywrócony
+  „jeden efekt na końcu”, kierunek „siatka i gęsta informacja”, stany (focus, błąd, pusty stan)
+  i „niczego nie wymyślaj” w prompcie; generatory bez zapowiedzianej, a nieopisanej trzeciej grupy;
+  nowa sekcja „UX przed UI” (FigJam, Maze, Lyssna, Dovetail, test z pięcioma osobami wg NN/g),
+  bo tytuł obiecuje UX; kod „Next.js i shadcn/ui” w procesie; „numeracja sekcji” zamiast paginacji.
+  Tagi „UX” i „UI” usunięte — nie ma ich w `TAG_LABELS` (nowy tag dopiero przy 3 wpisach).
+- **EN:** `content/en/posts/ux-ui-design-in-the-age-of-ai.mdx`, para w `POST_SLUGS`; linki
+  wewnętrzne na odpowiedniki EN, podpisy i `alt` obrazów po angielsku.
+- **Ostrzeżenia `check:content` (nie blokują):** tytuł PL 77 zn., opis PL 163 zn. — decyzja
+  właściciela.
+
 ## Iteracja 17 — 3 grudnia 2026: okładka wpisu jak wideo startu, Next 16.5
 
 Zakres od właściciela: zasłona (`uncover` + `settle`) nad okładką wpisu się nie podoba —
@@ -47,6 +72,21 @@ zgodny z pozostałymi, dodać miniaturkę i grafiki, przełożyć na angielski i
   w `public/blog/youtube/` (do kliknięcia nic nie idzie do Google, CSP bez zmian),
   `pnpm check:content` zgłasza film bez miniatury. Decyzja w `docs/ZASADY.md` §8. Zgodnie
   z prośbą właściciela bez testów przed pushem — sprawdzi ręcznie.
+
+## Iteracja 15 — 12 listopada 2026: zrzuty ekranu do portfolio
+
+Zakres od właściciela: wyłącznie zrzuty ekranu nowych projektów do portfolio, po kilka na
+stronę, każdy projekt w osobnym folderze `public/portfolio/<projekt>/`. Kod strony bez zmian.
+
+- **Zakres:** 21 pozycji z listy i ich warianty (b/c, v1–v7, page-a…h, kierunki A/B), razem
+  41 folderów, 761 zrzutów i 62 pełne strony.
+- **Formaty:** desktop 1440×900 @2x, telefon 390×844 @3x, ciemny motyw tam, gdzie jest.
+- **Źródła:** strony z www albo lokalne serwery (zamykane po każdym projekcie) z danymi demo
+  w lokalnych bazach. Istniejące zrzuty z projektów skopiowano z prefiksem `istniejace-`.
+- **Kontrola:** każdy zestaw obejrzany na arkuszu miniatur. Puste, zdublowane i z ekranem
+  logowania zamiast treści usunięto.
+- **Stan:** pliki nie są w gicie. Właściciel wybiera najlepsze, wybrane idą do webp, dopiero
+  potem commit. Mapa folderów i uwagi o projektach są w `docs/prywatne/PORTFOLIO-ZRZUTY.md`.
 
 ## Iteracja 14 — 10 listopada 2026: archiwum i przepięcie na nową wersję
 
